@@ -1,0 +1,82 @@
+import os
+os.environ['SDL_VIDEO_CENTERED'] = '1'  # Keep the game window in the middle
+
+import random
+import pgzrun
+from config import *
+
+
+
+# ------------------------------------------------------
+# CUSTOM FUNCTIONS
+# ------------------------------------------------------
+def alien_movement():
+    global alien_direction
+    move_sideways = True
+
+def alien_animation():
+    global alien_animation_timer
+    alien_animation_timer += 1
+    if alien_animation_timer >= ALIEN_ANIMATION_INTERVAL:
+        alien_animation_timer = 0
+        for alien in aliens:
+            if alien.frame == 1:
+                alien.frame = 2
+            else:
+                alien.frame = 1
+            alien.image = f"{alien.base_name}_{alien.frame}"
+
+def alien_creation():
+    alien_colours = ["alien_10_white", "alien_10_white", "alien_10_white"]
+    for row in range(3):
+        for col in range(8):
+            x = 80 + col * 80
+            y = 60 + row * 60
+            alien = Actor(alien_colours[row] + "_1", (x, y))
+            alien.base_name = alien_colours[row]
+            alien.frame = 1
+            aliens.append(alien)
+
+def alien_score(hit_alien):
+    return int(hit_alien.image.split("_")[1])
+
+def reset_game(reset_score=True, reset_lives=True):
+    global player, player_high_score, player_score, player_lives, lasers, enemy_lasers, enemies, game_state
+    if reset_score:
+        player_score = 0
+    if reset_lives:
+        player_lives = 3
+
+    #player.x = CENTRE_X
+
+    player_lasers.clear()
+    alien_lasers.clear()
+    aliens.clear()
+    bases.clear()
+    
+    alien_creation()
+    
+    game_state = "playing"
+
+
+
+# ------------------------------------------------------
+# DRAW THE GAME
+# ------------------------------------------------------
+def draw():
+    screen.clear()
+    screen.blit("background_1", (0, 0))
+
+# ------------------------------------------------------
+# UPDATE THE GAME
+# ------------------------------------------------------
+def update():
+    global player_score, player_lives
+    global laser_pause, game_state
+    global alien_animation_timer, alien_speed, alien_laser_speed, alien_fire_chance
+
+
+# ------------------------------------------------------
+# START THE GAME
+# ------------------------------------------------------
+reset_game()
